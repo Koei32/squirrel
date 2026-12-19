@@ -168,7 +168,7 @@ async fn main() -> Result<()> {
         .init();
     debug!("Logging started");
 
-    if is_dup_instance() {
+    if is_dup_instance()? {
         error!("Another instance of Squirrel is already running, quitting.");
         return Ok(());
     }
@@ -188,14 +188,14 @@ async fn main() -> Result<()> {
 }
 
 /// Returns true if a process named `squirrel` is already running on the system.
-fn is_dup_instance() -> bool {
+fn is_dup_instance() -> Result<bool> {
     let sysinfo = sysinfo::System::new_with_specifics(
         RefreshKind::nothing().with_processes(ProcessRefreshKind::everything()),
-    );
+    )?;
     for proc in sysinfo.processes_by_name(OsStr::new("squirrel")) {
         if proc.pid().as_u32() != std::process::id() {
-            return true;
+            return Ok(true);
         }
     }
-    false
+    Ok(false)
 }
