@@ -171,7 +171,9 @@
 							onkeydown={() => {}}
 							onclick={() => {
 								invoke("reveal_in_explorer", { file: filepath });
-							}}>{filepath}</span>
+							}}>
+							{filepath}
+						</span>
 					{/each}
 				{:else}
 					<span class="content-loading-text">loading files...</span>
@@ -190,9 +192,10 @@
 					stroke-width="4"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="contenttype-icon text-icon"
-					><path d="M12 4v16" /><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /><path
-						d="M9 20h6" /></svg>
+					class="contenttype-icon text-icon">
+					<path d="M12 4v16" /><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /><path
+						d="M9 20h6" />
+				</svg>
 			{:else if cbEvent.content.type == CbEventType.Image}
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -202,11 +205,12 @@
 					stroke-width="3"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="contenttype-icon image-icon"
-					><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle
+					class="contenttype-icon image-icon">
+					<rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle
 						cx="9"
 						cy="9"
-						r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+						r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+				</svg>
 			{:else if cbEvent.content.type == CbEventType.File}
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -216,10 +220,11 @@
 					stroke-width="3"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="contenttype-icon file-icon"
-					><path
+					class="contenttype-icon file-icon">
+					<path
 						d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path
-						d="M14 2v5a1 1 0 0 0 1 1h5" /></svg>
+						d="M14 2v5a1 1 0 0 0 1 1h5" />
+				</svg>
 			{/if}
 
 			<!-- cbEvent.id is in micros but Date assumes millis -->
@@ -237,8 +242,8 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						class="check-icon"
-						><path d="M20 6 9 17l-5-5" />
+						class="check-icon">
+						<path d="M20 6 9 17l-5-5" />
 					</svg>
 				{:else}
 					<svg
